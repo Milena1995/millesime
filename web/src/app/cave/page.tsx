@@ -39,6 +39,12 @@ export default async function CavePage({ searchParams }: CavePageProps) {
             Crédits
           </Link>
           <Link
+            href="/reglages"
+            className="rounded-full px-2.5 py-1.5 text-xs font-medium text-taupe hover:bg-carte hover:text-encre sm:text-sm"
+          >
+            Réglages
+          </Link>
+          <Link
             href="/cave/ajouter"
             aria-label="Ajouter une bouteille"
             className="flex items-center justify-center gap-2 rounded-full bg-bordeaux p-2.5 text-ivoire hover:bg-bordeaux-dark sm:rounded-md sm:px-4 sm:py-2 sm:text-sm sm:font-medium"

@@ -14,10 +14,13 @@ suggestions d'accords mets-vins.
 
 1. Copier `.env.example` en `.env.local` et renseigner les 3 variables.
 2. Dans Supabase, exécuter `../supabase/schema.sql` dans le SQL Editor.
-3. Dans Supabase Auth > Providers > Email, activer "Confirm email" pour
-   permettre la connexion par lien magique.
-4. Dans Supabase Auth > URL Configuration, ajouter l'URL de callback
-   (`http://localhost:3000/auth/confirm` en local, l'équivalent en prod).
+3. Connexion par code PIN (site réservé à une seule personne) : renseigner
+   `OWNER_EMAIL` (email du compte Supabase de la propriétaire, qui doit déjà
+   exister) et `INITIAL_PIN` (code de départ, 4 à 12 chiffres). Une fois le
+   code changé depuis la page Réglages, `INITIAL_PIN` n'est plus utilisé.
+   `SUPABASE_SERVICE_ROLE_KEY` est requis. Aucun email n'est envoyé.
+4. Conseillé : dans Supabase Auth > Providers > Email, désactiver
+   "Allow new users to sign up" pour que personne d'autre ne puisse créer de compte.
 
 ## Développement
 
