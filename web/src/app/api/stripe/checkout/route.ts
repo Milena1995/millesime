@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      payment_method_types: ["card"],
+      allowed_payment_method_types: ["card"], // stripe 23 : remplace payment_method_types
       line_items: [
         {
           price_data: {

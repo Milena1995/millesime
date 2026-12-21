@@ -8,7 +8,9 @@ function client() {
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY manquante — ajoute-la dans .env.local");
   }
-  return new GoogleGenAI({ apiKey });
+  // @google/genai 3 utilise l'API v1 par défaut, où l'alias "gemini-flash-latest"
+  // et les modèles d'image en preview n'existent pas : on reste sur v1beta.
+  return new GoogleGenAI({ apiKey, apiVersion: "v1beta" });
 }
 
 function normalizeExtracted(parsed: Partial<ExtractedLabelInfo>): ExtractedLabelInfo {
