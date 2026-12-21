@@ -28,7 +28,7 @@ export default function LoginPage() {
       return;
     }
 
-    router.push("/cave");
+    router.push("/");
     router.refresh();
   }
 

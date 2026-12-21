@@ -24,6 +24,22 @@
   --font-sans: var(--font-inter);
 }
 
+/* Section Livres : ambiance bibliothèque. Les classes Tailwind (bg-ivoire, text-bordeaux...)
+   lisent ces variables, donc on les redéfinit simplement pour tout ce qui est sous .theme-livres. */
+.theme-livres {
+  --color-ivoire: #f3eee3; /* papier crème */
+  --color-carte: #faf7f0;
+  --color-bordeaux: #24453f; /* vert encre */
+  --color-bordeaux-dark: #18302b;
+  --color-or: #a8763e; /* cuir / laiton */
+  --color-encre: #22262a;
+  --color-taupe: #6f6a60;
+  --color-bordure: #d9d0bd;
+  --font-playfair: var(--font-lora);
+  background: var(--color-ivoire);
+  color: var(--color-encre);
+}
+
 body {
   background: var(--color-ivoire);
   color: var(--color-encre);

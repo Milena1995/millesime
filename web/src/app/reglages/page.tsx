@@ -50,7 +50,7 @@ export default function ReglagesPage() {
   return (
     <div className="flex flex-1 flex-col">
       <header className="flex items-center justify-between gap-2 border-b border-bordure px-4 py-3 sm:px-6 sm:py-4">
-        <Link href="/cave" className="text-sm text-taupe hover:text-encre">
+        <Link href="/" className="text-sm text-taupe hover:text-encre">
           ← Retour
         </Link>
         <h1 className="font-serif text-xl text-bordeaux sm:text-2xl">Réglages</h1>

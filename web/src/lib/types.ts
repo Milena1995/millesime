@@ -37,3 +37,36 @@ export interface ExtractedLabelInfo {
   millesime: string | null;
   cepage: string | null;
 }
+
+export type BookStatus = "À lire" | "En cours" | "Lu";
+
+export const BOOK_STATUSES: BookStatus[] = ["À lire", "En cours", "Lu"];
+
+export interface Book {
+  id: string;
+  user_id: string;
+  titre: string;
+  auteur: string;
+  genre: string;
+  annee: string;
+  editeur: string;
+  pages: number | null;
+  resume: string | null;
+  statut: BookStatus;
+  date_lecture: string | null;
+  note: number;
+  avis: string | null;
+  citations: string[];
+  image_url: string;
+  created_at: string;
+}
+
+export interface ExtractedBookInfo {
+  titre: string | null;
+  auteur: string | null;
+  genre: string | null;
+  annee: string | null;
+  editeur: string | null;
+  pages: number | null;
+  resume: string | null;
+}

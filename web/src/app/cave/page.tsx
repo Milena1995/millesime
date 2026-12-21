@@ -30,8 +30,16 @@ export default async function CavePage({ searchParams }: CavePageProps) {
   return (
     <div className="flex flex-1 flex-col">
       <header className="flex items-center justify-between gap-2 border-b border-bordure px-4 py-3 sm:px-6 sm:py-4">
-        <h1 className="truncate font-serif text-xl text-bordeaux sm:text-2xl">Millésime</h1>
+        <Link href="/" className="min-w-0">
+          <h1 className="truncate font-serif text-xl text-bordeaux sm:text-2xl">Millésime</h1>
+        </Link>
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+          <Link
+            href="/livres"
+            className="rounded-full px-2.5 py-1.5 text-xs font-medium text-taupe hover:bg-carte hover:text-encre sm:text-sm"
+          >
+            Livres
+          </Link>
           <Link
             href="/credits"
             className="rounded-full px-2.5 py-1.5 text-xs font-medium text-taupe hover:bg-carte hover:text-encre sm:text-sm"

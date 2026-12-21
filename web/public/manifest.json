@@ -2,7 +2,7 @@
   "name": "Millésime",
   "short_name": "Millésime",
   "description": "Votre cave, capturée avec soin.",
-  "start_url": "/cave",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#F5F1EA",
   "theme_color": "#F5F1EA",

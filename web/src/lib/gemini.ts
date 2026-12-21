@@ -3,7 +3,7 @@ import type { ExtractedLabelInfo, WineType } from "@/lib/types";
 
 const WINE_TYPES: WineType[] = ["Rouge", "Blanc", "Rosé", "Mousseux", "Autre"];
 
-function client() {
+export function geminiClient() {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY manquante — ajoute-la dans .env.local");
@@ -33,7 +33,7 @@ export async function extractLabelInfo(
   frontImageBase64: string,
   backImageBase64?: string,
 ): Promise<ExtractedLabelInfo> {
-  const ai = client();
+  const ai = geminiClient();
 
   const prompt = backImageBase64
     ? `Tu analyses la photo de face et de dos d'une bouteille de vin.
@@ -91,7 +91,7 @@ async function enrichFromWeb(info: ExtractedLabelInfo): Promise<ExtractedLabelIn
   if (missingFields.length === 0) return info;
 
   try {
-    const ai = client();
+    const ai = geminiClient();
     const known = `nom/domaine : ${info.nom}, type_vin : ${info.type_vin ?? "inconnu"}, région : ${info.region ?? "inconnue"}, millésime : ${info.millesime ?? "inconnu"}, cépage : ${info.cepage ?? "inconnu"}`;
 
     const prompt = `Tu es un expert en vins. Voici les informations déjà connues sur une bouteille
@@ -147,7 +147,7 @@ export async function generateBottleImage(
   backImageBase64?: string,
   wineType?: WineType | null,
 ): Promise<string> {
-  const ai = client();
+  const ai = geminiClient();
 
   const liquidInstruction =
     wineType && LIQUID_COLOR_BY_TYPE[wineType]
@@ -198,7 +198,7 @@ export async function generatePairingSuggestions(
   cepage: string,
   region: string,
 ): Promise<string[]> {
-  const ai = client();
+  const ai = geminiClient();
 
   const prompt = `Vin : type "${type_vin}", cépage "${cepage}", région "${region}".
 Donne 3 suggestions courtes et concrètes d'accords mets-vins (plats ou familles de plats),
