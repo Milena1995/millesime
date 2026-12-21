@@ -66,7 +66,7 @@ export async function checkOwnerPin(pin: string): Promise<PinCheck> {
     email: ownerEmail,
   });
   if (error || !data.user) {
-    return { ok: false, error: "Connexion impossible pour le moment.", status: 500 };
+    return { ok: false, error: "Connexion impossible : la base de données ne répond pas (elle est peut-être en pause sur Supabase).", status: 500 };
   }
 
   const user = data.user;

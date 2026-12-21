@@ -31,7 +31,9 @@ export async function proxy(request: NextRequest) {
 
   const isAuthRoute =
     request.nextUrl.pathname === "/login" ||
-    request.nextUrl.pathname.startsWith("/auth");
+    request.nextUrl.pathname.startsWith("/auth") ||
+    // Réveil quotidien de la base (Vercel Cron), sans session
+    request.nextUrl.pathname === "/api/keepalive";
 
   if (!user && !isAuthRoute) {
     const url = request.nextUrl.clone();
