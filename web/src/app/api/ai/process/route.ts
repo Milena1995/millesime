@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { refundCredit } from "@/lib/aiCredit";
 import { extractLabelInfo, generateBottleImage } from "@/lib/gemini";
 
 export async function POST(request: Request) {
@@ -47,11 +48,7 @@ export async function POST(request: Request) {
     console.error("Erreur traitement IA:", error);
     // Le crédit a été consommé mais le traitement a échoué : on le rembourse pour ne
     // pas pénaliser l'utilisatrice pour une erreur technique.
-    try {
-      await supabase.rpc("refund_ai_credit", { p_user_id: user.id });
-    } catch {
-      // Échec silencieux : on préfère renvoyer l'erreur d'origine à l'utilisatrice.
-    }
+    await refundCredit(user.id);
     return NextResponse.json({ error: "Le traitement IA a échoué" }, { status: 502 });
   }
 }

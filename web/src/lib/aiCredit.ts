@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 /** Débite 1 crédit IA. Renvoie une réponse d'erreur à renvoyer telle quelle, ou null si OK. */
 export async function consumeCredit(
@@ -22,10 +23,12 @@ export async function consumeCredit(
   return null;
 }
 
-/** Rembourse le crédit quand le traitement IA échoue. Échec silencieux. */
-export async function refundCredit(supabase: SupabaseClient, userId: string) {
+/** Rembourse le crédit quand le traitement IA échoue. Échec silencieux.
+ * Passe par le client serveur (service_role) : la fonction n'est plus appelable
+ * depuis un compte connecté, sinon on pourrait s'ajouter des crédits à volonté. */
+export async function refundCredit(userId: string) {
   try {
-    await supabase.rpc("refund_ai_credit", { p_user_id: userId });
+    await createAdminClient().rpc("refund_ai_credit", { p_user_id: userId });
   } catch {
     // On préfère renvoyer l'erreur d'origine.
   }

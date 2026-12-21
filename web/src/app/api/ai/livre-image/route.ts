@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ generatedImageBase64 });
   } catch (error) {
     console.error("Erreur régénération image (livre):", error);
-    await refundCredit(supabase, user.id);
+    await refundCredit(user.id);
     return NextResponse.json({ error: "La régénération de l'image a échoué" }, { status: 502 });
   }
 }

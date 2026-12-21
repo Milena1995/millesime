@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ extracted, generatedImageBase64 });
   } catch (error) {
     console.error("Erreur traitement IA (livre):", error);
-    await refundCredit(supabase, user.id);
+    await refundCredit(user.id);
     return NextResponse.json({ error: "Le traitement IA a échoué" }, { status: 502 });
   }
 }

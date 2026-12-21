@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { refundCredit } from "@/lib/aiCredit";
 import { generateBottleImage } from "@/lib/gemini";
 
 /** Régénère uniquement la photo commerciale (sans re-extraire les infos d'étiquette),
@@ -41,11 +42,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ generatedImageBase64 });
   } catch (error) {
     console.error("Erreur régénération image:", error);
-    try {
-      await supabase.rpc("refund_ai_credit", { p_user_id: user.id });
-    } catch {
-      // Échec silencieux : on préfère renvoyer l'erreur d'origine à l'utilisatrice.
-    }
+    await refundCredit(user.id);
     return NextResponse.json({ error: "La régénération de l'image a échoué" }, { status: 502 });
   }
 }
